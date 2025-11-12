@@ -1,0 +1,12 @@
+schema_version = "1.0.0"
+id = "pencil_pro"
+version = "0.1.0"
+name = "Pencil Pro"
+tagline = "Create Collage info quickly"
+maintainer = "Cole Stevenson"
+type = "add-on"
+tags = ["3D View"]
+blender_version_min = "4.3.0"
+license = [
+"SPDX:GPL-2.0-or-later",
+]
