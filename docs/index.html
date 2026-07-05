@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Collagify Cutter Playground</title>
+  <meta name="description" content="Create rough cutout masks from images directly in your browser.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-shape bg-shape-a" aria-hidden="true"></div>
+  <div class="bg-shape bg-shape-b" aria-hidden="true"></div>
+
+  <main class="layout">
+    <header class="hero">
+      <p class="kicker">GitHub Pages Tool</p>
+      <h1>Collagify Cutter Playground</h1>
+      <p class="lead">
+        Pick a sample image or upload your own, tune the same core options from Cutter.py,
+        and download your mask + cutout instantly.
+      </p>
+      <p class="status" id="cvStatus" role="status" aria-live="polite">Loading OpenCV...</p>
+    </header>
+
+    <section class="panel controls" aria-label="Controls">
+      <h2>Inputs</h2>
+
+      <label for="sampleSelect">Sample image</label>
+      <select id="sampleSelect">
+        <option value="">Choose a sample...</option>
+        <option value="samples/rat_boarder.webp">Rat Border (WEBP)</option>
+        <option value="samples/rat_clean.jpg">Rat Clean (JPG)</option>
+        <option value="samples/rat_hard.jpg">Rat Hard (JPG)</option>
+      </select>
+
+      <label for="imageUpload">Or upload an image</label>
+      <input id="imageUpload" type="file" accept="image/*">
+
+      <label for="baseMaskUpload">Optional base mask (white subject / black background)</label>
+      <input id="baseMaskUpload" type="file" accept="image/*">
+
+      <h2>Options</h2>
+
+      <div class="option-grid">
+        <label for="roughness">Roughness</label>
+        <input id="roughness" type="range" min="0" max="60" step="1" value="15">
+        <output id="roughnessValue" for="roughness">15</output>
+
+        <label for="simplifyFactor">Simplify factor</label>
+        <input id="simplifyFactor" type="range" min="0.001" max="0.06" step="0.001" value="0.01">
+        <output id="simplifyValue" for="simplifyFactor">0.010</output>
+
+        <label for="grabCutIterations">GrabCut iterations</label>
+        <input id="grabCutIterations" type="range" min="1" max="10" step="1" value="5">
+        <output id="iterationsValue" for="grabCutIterations">5</output>
+      </div>
+
+      <label for="outputPrefix">Output file prefix</label>
+      <input id="outputPrefix" type="text" value="output" maxlength="40">
+
+      <button id="runButton" disabled>Create Rough Mask + Cutout</button>
+      <p id="runStatus" class="status" role="status" aria-live="polite">Select an image to begin.</p>
+    </section>
+
+    <section class="panel previews" aria-label="Previews">
+      <h2>Preview</h2>
+      <div class="preview-grid">
+        <figure>
+          <figcaption>Input</figcaption>
+          <canvas id="inputCanvas"></canvas>
+        </figure>
+        <figure>
+          <figcaption>Rough Mask</figcaption>
+          <canvas id="maskCanvas"></canvas>
+        </figure>
+        <figure>
+          <figcaption>Rough Cutout</figcaption>
+          <canvas id="cutoutCanvas"></canvas>
+        </figure>
+      </div>
+
+      <div class="downloads">
+        <button id="downloadMask" disabled>Download Mask PNG</button>
+        <button id="downloadCutout" disabled>Download Cutout PNG</button>
+      </div>
+    </section>
+  </main>
+
+  <script async src="https://docs.opencv.org/4.x/opencv.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

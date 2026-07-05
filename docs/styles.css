@@ -1,0 +1,312 @@
+:root {
+  --bg: #0f1317;
+  --bg-soft: #161c21;
+  --panel: rgba(23, 30, 36, 0.84);
+  --panel-strong: #1d252c;
+  --ink: #e7ecef;
+  --ink-soft: #a9b4bc;
+  --accent: #7edc8e;
+  --accent-strong: #58b86a;
+  --edge: #bcd7c1;
+  --line: rgba(158, 177, 189, 0.23);
+  --status-ok: #9ed8b2;
+  --status-error: #ff8f8f;
+  --shadow: 0 16px 42px rgba(0, 0, 0, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(142, 186, 153, 0.095) 0,
+      rgba(142, 186, 153, 0.095) 2px,
+      transparent 2px,
+      transparent 34px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(142, 186, 153, 0.095) 0,
+      rgba(142, 186, 153, 0.095) 2px,
+      transparent 2px,
+      transparent 34px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(120, 156, 129, 0.22) 0,
+      rgba(120, 156, 129, 0.22) 3px,
+      transparent 3px,
+      transparent 170px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(120, 156, 129, 0.22) 0,
+      rgba(120, 156, 129, 0.22) 3px,
+      transparent 3px,
+      transparent 170px
+    ),
+    linear-gradient(165deg, #0d1115 0%, #141a20 42%, #0f1317 100%);
+  min-height: 100vh;
+}
+
+.bg-shape {
+  display: none;
+}
+
+.bg-shape-a {
+  width: 360px;
+  height: 360px;
+  background: rgba(121, 208, 197, 0.18);
+  left: -120px;
+  bottom: -120px;
+}
+
+.bg-shape-b {
+  width: 420px;
+  height: 420px;
+  background: rgba(196, 205, 201, 0.1);
+  right: -140px;
+  top: -160px;
+}
+
+.layout {
+  width: min(1200px, 94vw);
+  margin: 2rem auto;
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 1.1rem;
+}
+
+.hero {
+  grid-column: 1 / -1;
+  padding: 1.2rem 0.3rem;
+  animation: rise 0.65s ease-out;
+}
+
+.kicker {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  font-size: 0.72rem;
+  color: var(--accent);
+  font-weight: 600;
+  font-family: "Rajdhani", "IBM Plex Sans", sans-serif;
+}
+
+h1 {
+  margin: 0.25rem 0 0;
+  font-family: "Rajdhani", "IBM Plex Sans", sans-serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  font-weight: 700;
+  color: #f2f7fa;
+  text-shadow: 0 0 24px rgba(121, 208, 197, 0.2);
+}
+
+.lead {
+  margin: 0.65rem 0 0;
+  max-width: 70ch;
+  color: var(--ink-soft);
+}
+
+h2 {
+  font-family: "Rajdhani", "IBM Plex Sans", sans-serif;
+  margin: 0 0 0.75rem;
+  font-size: 1.35rem;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(6px);
+  padding: 1rem;
+  animation: rise 0.6s ease-out both;
+  position: relative;
+  overflow: hidden;
+}
+
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.05) 0%, transparent 38%);
+  pointer-events: none;
+}
+
+.controls {
+  animation-delay: 0.08s;
+}
+
+.previews {
+  animation-delay: 0.14s;
+}
+
+label {
+  display: block;
+  margin: 0.8rem 0 0.35rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #d9e3e8;
+}
+
+input,
+select,
+button {
+  width: 100%;
+  font: inherit;
+}
+
+input,
+select {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.55rem 0.6rem;
+  background: rgba(12, 17, 22, 0.66);
+  color: #f2f6f8;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(121, 208, 197, 0.2);
+}
+
+input[type="range"] {
+  accent-color: var(--accent);
+}
+
+.option-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.2rem;
+  margin-top: 0.2rem;
+}
+
+output {
+  display: block;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+  margin-bottom: 0.2rem;
+}
+
+button {
+  margin-top: 0.9rem;
+  border: 1px solid rgba(121, 208, 197, 0.42);
+  background: linear-gradient(120deg, #2a373f 0%, #223038 55%, #1e2a31 100%);
+  color: #ecf7f9;
+  border-radius: 3px;
+  padding: 0.68rem 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 150ms ease, filter 150ms ease, border-color 150ms ease;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+button:hover:enabled {
+  transform: translateY(-1px);
+  filter: saturate(1.2);
+  border-color: var(--accent);
+}
+
+button:disabled {
+  background: #3f4b53;
+  border-color: rgba(158, 177, 189, 0.25);
+  color: #bbc6cd;
+  cursor: not-allowed;
+}
+
+.status {
+  margin: 0.75rem 0 0;
+  color: var(--status-ok);
+  min-height: 1.1rem;
+  font-size: 0.92rem;
+}
+
+.status.is-error {
+  color: var(--status-error);
+}
+
+.preview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+figure {
+  margin: 0;
+  border: 1px dashed var(--line);
+  border-radius: 5px;
+  background: linear-gradient(155deg, rgba(13, 18, 23, 0.9), rgba(19, 25, 31, 0.92));
+  padding: 0.5rem;
+}
+
+figcaption {
+  margin-bottom: 0.4rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #d3dde4;
+}
+
+canvas {
+  width: 100%;
+  height: auto;
+  max-height: 350px;
+  display: block;
+  background:
+    linear-gradient(45deg, #26323a 25%, transparent 25%),
+    linear-gradient(-45deg, #26323a 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #26323a 75%),
+    linear-gradient(-45deg, transparent 75%, #26323a 75%);
+  background-size: 18px 18px;
+  background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+  border-radius: 3px;
+  border: 1px solid rgba(158, 177, 189, 0.2);
+}
+
+.downloads {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+  margin-top: 0.8rem;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 980px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .preview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .downloads {
+    grid-template-columns: 1fr;
+  }
+}
